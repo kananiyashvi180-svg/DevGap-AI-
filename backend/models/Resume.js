@@ -2,6 +2,8 @@ import mongoose from 'mongoose';
 
 const resumeSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  resume_id: { type: String },
+  status: { type: String, default: 'pending' },
   filename: { type: String },
   originalName: { type: String },
   extractedText: { type: String, default: '' },

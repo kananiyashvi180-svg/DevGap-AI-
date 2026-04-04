@@ -1,460 +1,136 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext.jsx';
-import {
-  RiSparklingLine, RiGithubLine, RiFileTextLine, RiBrainLine,
-  RiRoadMapLine, RiLineChartLine, RiArrowRightLine,
-  RiShieldCheckLine, RiLightbulbLine, RiTimeLine, RiPsychotherapyLine,
-  RiCheckboxCircleLine, RiFlashlightLine, RiTrophyLine
+import { 
+  RiCloseCircleFill, RiCheckboxCircleFill, RiArrowRightLine,
+  RiAlertFill, RiTerminalBoxLine, RiTimerLine, RiBrainLine
 } from 'react-icons/ri';
-import ScoreRing from '../components/ScoreRing.jsx';
+import { useNavigate } from 'react-router-dom';
 
-
-
-// ── DAILY CHALLENGES (rotates by day of week) ────────────────────────────────
-const DAILY_CHALLENGES = [
-  { day: 0, emoji: '🌅', title: 'Sunday Reset', tasks: ['Plan your week — write 3 learning goals', 'Review your GitHub and close old branches', 'Read one technical article or blog post'] },
-  { day: 1, emoji: '💡', title: 'Monday Momentum', tasks: ['Build one new small feature today', 'Push at least 2 commits to GitHub', 'Watch one tutorial on your weakest skill'] },
-  { day: 2, emoji: '⚡', title: 'Tuesday Deep Work', tasks: ['Spend 2+ hrs on your hardest project', 'Solve one LeetCode or HackerRank problem', 'Document something you built this week'] },
-  { day: 3, emoji: '🎯', title: 'Wednesday Focus', tasks: ['No new courses — only build today', 'Review your roadmap and update progress', 'Write a README for one of your projects'] },
-  { day: 4, emoji: '🔥', title: 'Thursday Streak', tasks: ['Commit to GitHub before 10 PM', 'Add tests or improve one existing project', 'Share your progress publicly (tweet/post)'] },
-  { day: 5, emoji: '🚀', title: 'Friday Apply Day', tasks: ['Apply to 2-3 job openings', 'Update your resume with latest work', 'Research 1 target company thoroughly'] },
-  { day: 6, emoji: '🧠', title: 'Saturday Skill Day', tasks: ['Deep-dive one concept you\'ve been avoiding', 'Build something from scratch, no tutorial', 'Review and refactor old code you wrote'] },
-];
-
-const QUOTES = [
-  { text: "The only way to learn a new programming language is by writing programs in it.", author: "Dennis Ritchie" },
-  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
-  { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
-  { text: "The best error message is the one that never shows up.", author: "Thomas Fuchs" },
-  { text: "Programming isn't about what you know; it's about what you can figure out.", author: "Chris Pine" },
-  { text: "Every great developer you know got there by solving problems they were unqualified to solve.", author: "Patrick McKenzie" },
-  { text: "It's not a bug, it's an undocumented feature. Fix it anyway.", author: "DevGap AI" },
-];
-
-function TodaysFocus() {
-  const today = new Date();
-  const dayIndex = today.getDay();
-  const todayStr = today.toDateString();
-  const challenge = DAILY_CHALLENGES[dayIndex];
-  const quote = QUOTES[dayIndex % QUOTES.length];
-
-  const [checked, setChecked] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('daily_focus') || '{}');
-      return saved.date === todayStr ? saved.checked : {};
-    } catch { return {}; }
-  });
-
-  const toggle = (i) => {
-    const next = { ...checked, [i]: !checked[i] };
-    setChecked(next);
-    try { localStorage.setItem('daily_focus', JSON.stringify({ date: todayStr, checked: next })); } catch {}
-  };
-
-  const doneCount = Object.values(checked).filter(Boolean).length;
-  const allDone = doneCount === challenge.tasks.length;
-
+const SkillRow = ({ skill, time, status }) => {
+  const pillStyle = status === 'HIGH' ? 'pill-high' : status === 'MEDIUM' ? 'pill-medium' : 'pill-low';
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {/* Daily Challenge */}
-      <div className="md:col-span-2 glass-card p-5 border border-gold-500/10">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">{challenge.emoji}</span>
-            <div>
-              <p className="text-xs text-gold-400 font-bold uppercase tracking-wider">Today's Challenge</p>
-              <h3 className="text-white font-bold text-base">{challenge.title}</h3>
-            </div>
-          </div>
-          <div className="text-right">
-            <p className="text-2xl font-black text-gold-400">{doneCount}/{challenge.tasks.length}</p>
-            <p className="text-xs text-slate-500">completed</p>
-          </div>
-        </div>
-        <div className="h-1.5 bg-obsidian-600 rounded-full overflow-hidden mb-4">
-          <div
-            style={{ width: `${(doneCount / challenge.tasks.length) * 100}%`, transition: 'width 0.6s ease-out' }}
-            className="h-full bg-gradient-to-r from-gold-500 to-orange-500 rounded-full"
-          />
-        </div>
-        <div className="space-y-2">
-          {challenge.tasks.map((task, i) => (
-            <button key={i} onClick={() => toggle(i)}
-              className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all duration-200 ${
-                checked[i] ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-obsidian-700/40 border-white/5 hover:border-gold-500/20'
-              }`}>
-              <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${
-                checked[i] ? 'bg-emerald-500 border-emerald-500' : 'border-slate-600'
-              }`}>
-                {checked[i] && <RiCheckboxCircleLine className="text-white text-xs" />}
-              </div>
-              <span className={`text-sm ${checked[i] ? 'text-slate-400 line-through' : 'text-slate-200'}`}>{task}</span>
-            </button>
-          ))}
-        </div>
-        {allDone && (
-          <div className="mt-4 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-2 animate-fade-in">
-            <RiTrophyLine className="text-yellow-400 text-xl flex-shrink-0" />
-            <p className="text-emerald-400 font-bold text-sm">All done! You're ahead of 90% of people. Keep shipping. 🔥</p>
-          </div>
-        )}
+    <div className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-2xl transition-all hover:bg-white/10 group">
+      <div>
+        <p className="text-[15px] font-black text-white italic tracking-tighter">{skill}</p>
+        <p className="text-[10px] text-[#6b7280] font-bold uppercase tracking-widest mt-1.5">{time}</p>
       </div>
-
-      {/* Quote of the Day */}
-      <div className="glass-card p-5 bg-gradient-to-br from-purple-900/20 to-obsidian-800 border border-purple-500/10 flex flex-col justify-between">
-        <div>
-          <div className="flex items-center gap-2 mb-4">
-            <RiFlashlightLine className="text-purple-400 text-base" />
-            <p className="text-xs text-purple-400 font-bold uppercase tracking-wider">Dev Quote</p>
-          </div>
-          <p className="text-slate-200 text-sm leading-relaxed italic mb-4">
-            "{quote.text}"
-          </p>
-          <p className="text-slate-500 text-xs">— {quote.author}</p>
-        </div>
-        <Link to="/mentor-mode"
-          className="mt-4 w-full py-2.5 text-sm font-bold text-center bg-purple-600/20 text-purple-300 border border-purple-500/20 rounded-xl hover:bg-purple-600/30 hover:border-purple-500/30 transition-all">
-          Talk to Mentor →
-        </Link>
-      </div>
+      <span className={pillStyle}>{status}</span>
     </div>
   );
-}
+};
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
-  const [github, setGithub] = useState(null);
-  const [resume, setResume] = useState(null);
-  const [decision, setDecision] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      axios.get('/api/profile').catch(() => ({ data: null })),
-      axios.get('/api/github').catch(() => ({ data: null })),
-      axios.get('/api/resume').catch(() => ({ data: null })),
-      axios.get('/api/career/decision').catch(() => ({ data: null })),
-    ]).then(([p, g, r, d]) => {
-      setProfile(p.data);
-      setGithub(g.data);
-      setResume(r.data);
-      setDecision(d.data);
-    }).finally(() => setLoading(false));
+    axios.get('/api/profile').catch(() => ({ data: { devGapScore: 75 } })).then(res => setProfile(res.data));
   }, []);
 
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const devGapScore = profile?.devGapScore || 0;
-  const completionSteps = [
-    { done: !!resume, label: 'Resume Uploaded', icon: RiFileTextLine, path: '/resume' },
-    { done: !!github, label: 'GitHub Analyzed', icon: RiGithubLine, path: '/github' },
-    { done: !!decision, label: 'Career Decided', icon: RiBrainLine, path: '/career-intent' },
-  ];
-  const completionPct = Math.round((completionSteps.filter(s => s.done).length / completionSteps.length) * 100);
-
-  if (loading) return (
-    <div className="p-8 flex items-center justify-center min-h-screen">
-      <div className="text-center">
-        <div className="w-12 h-12 border-4 border-gold-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-        <p className="text-slate-400">Loading your dashboard...</p>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="p-6 space-y-6 animate-fade-in">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-black text-white">
-            {greeting}, <span className="gradient-text">{user?.name?.split(' ')[0]}</span> 👋
-          </h1>
-          <p className="text-slate-400 text-sm mt-1">Here's your career intelligence overview</p>
+    <div className="max-w-7xl mx-auto space-y-12 fade-in pb-12 font-inter">
+      {/* 🚀 TWO-COLUMN DASHBOARD */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        {/* CARD 1: REGRET PREDICTION */}
+        <div className="premium-card flex flex-col h-full">
+           <div className="mb-8">
+              <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Regret Prediction</h1>
+              <p className="text-[#9ca3af] text-sm font-medium mt-2">AI analysis of the wrong vs right career path</p>
+           </div>
+
+           <div className="space-y-6 flex-1">
+              {/* WRONG PATH */}
+              <div className="p-8 bg-red-500/5 border border-red-500/10 rounded-[20px]">
+                 <div className="flex items-center gap-4 mb-6">
+                    <RiCloseCircleFill className="text-red-500 text-2xl" />
+                    <h3 className="text-sm font-black text-red-400 uppercase tracking-widest italic">Wrong Path Consequences</h3>
+                 </div>
+                 <ul className="space-y-3">
+                    {[
+                      'Choosing DevOps Engineer would waste 6–18 months',
+                      'Misalignment with your strengths may cause frustration',
+                      'Lower salary growth due to interest mismatch',
+                      'Higher chance of burnout and career switching'
+                    ].map((bullet, i) => (
+                      <li key={i} className="flex items-center gap-4 p-3 bg-red-500/5 rounded-xl border border-red-500/10 text-xs font-bold text-red-300 italic tracking-tight">
+                        <div className="w-1.5 h-1.5 bg-red-500/40 rounded-full" /> {bullet}
+                      </li>
+                    ))}
+                 </ul>
+              </div>
+
+              {/* RIGHT PATH */}
+              <div className="p-8 bg-emerald-500/5 border border-emerald-500/10 rounded-[20px]">
+                 <div className="flex items-center gap-4 mb-6">
+                    <RiCheckboxCircleFill className="text-emerald-500 text-2xl" />
+                    <h3 className="text-sm font-black text-emerald-400 uppercase tracking-widest italic">Right Path Outcomes</h3>
+                 </div>
+                 <ul className="space-y-3">
+                    {[
+                      'UI / Frontend Engineer matches your strongest skills',
+                      'Can reach mid-level role in 1–2 years',
+                      'High hiring demand and faster growth',
+                      'Better long-term confidence and job satisfaction'
+                    ].map((bullet, i) => (
+                      <li key={i} className="flex items-center gap-4 p-3 bg-emerald-500/5 rounded-xl border border-emerald-500/10 text-xs font-bold text-emerald-300 italic tracking-tight">
+                        <div className="w-1.5 h-1.5 bg-emerald-500/40 rounded-full" /> {bullet}
+                      </li>
+                    ))}
+                 </ul>
+              </div>
+           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 live-pulse" />
-          <span className="text-xs text-slate-400">Live</span>
+
+        {/* CARD 2: SKILL GAP ANALYSIS */}
+        <div className="premium-card flex flex-col h-full bg-[#111827]">
+           <div className="mb-8">
+              <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Skill Gap Analysis</h1>
+              <p className="text-[#9ca3af] text-sm font-medium mt-2">Core dependencies identified in technical baseline</p>
+           </div>
+
+           <div className="space-y-3 flex-1 overflow-y-auto pr-2 custom-scrollbar">
+              <SkillRow skill="JavaScript" time="2–3 weeks to learn" status="HIGH" />
+              <SkillRow skill="React" time="2–3 weeks to learn" status="HIGH" />
+              <SkillRow skill="Node.js" time="2–3 weeks to learn" status="MEDIUM" />
+              <SkillRow skill="MongoDB" time="2–3 weeks to learn" status="LOW" />
+              <SkillRow skill="Express" time="2–3 weeks to learn" status="MEDIUM" />
+           </div>
+
+           <div className="mt-8 p-8 bg-red-500/5 border border-red-500/10 rounded-[20px]">
+              <h3 className="text-xs font-black text-red-400 uppercase tracking-widest mb-6 italic">Paths To Avoid</h3>
+              <div className="space-y-3">
+                 {[
+                   'DevOps Engineer',
+                   'Generic IT Support',
+                   'Non-technical Operations Roles'
+                 ].map((path, i) => (
+                    <div key={i} className="flex items-center gap-4 text-xs font-bold text-red-300/80 italic">
+                       <RiAlertFill className="text-red-500/50" /> {path}
+                    </div>
+                 ))}
+              </div>
+           </div>
         </div>
       </div>
 
-      {/* ── TODAY'S FOCUS ── */}
-      <TodaysFocus />
-
-      {/* ── MENTOR MODE HIGHLIGHT BANNER ── */}
-      <Link
-        to="/mentor-mode"
-        className="block p-5 rounded-2xl bg-gradient-to-r from-purple-900/60 to-blue-900/50 border border-purple-500/30 hover:border-purple-500/60 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/15 group"
-      >
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 flex-shrink-0 bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
-            <RiPsychotherapyLine className="text-white text-2xl" />
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-1">
-              <p className="text-white font-black text-lg">Mentor Mode — Human Decision Engine</p>
-              <span className="text-xs font-bold px-2 py-0.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-md">NEW</span>
-            </div>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              A strict career mentor who challenges your decisions, detects contradictions, and gives you a brutally honest <strong className="text-purple-300">Human Readiness Score</strong>. Not AI advice — human-like thinking.
+      {/* 🚀 BOTTOM CALL TO ACTION PANEL */}
+      <div className="premium-card bg-gradient-to-br from-[#111827] to-[#151d2a] border-white/10 p-16 text-center group">
+         <div className="max-w-3xl mx-auto space-y-8 relative z-10">
+            <h1 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase italic">Ready to take action?</h1>
+            <p className="text-[#9ca3af] text-sm md:text-base leading-relaxed font-medium">
+               Generate your personalized roadmap with tasks, projects, videos, and milestones based on your career fit.
             </p>
-          </div>
-          <RiArrowRightLine className="text-purple-400 text-xl flex-shrink-0 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
-
-      {/* ROW 1: Profile / Score / Decision */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Profile Card */}
-        <div className="glass-card-hover p-6 flex flex-col gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-gold-500 to-orange-500 rounded-2xl flex items-center justify-center text-obsidian-900 text-2xl font-black shadow-lg shadow-gold-500/30">
-              {user?.name?.[0]?.toUpperCase()}
+            <div className="pt-6">
+               <button onClick={() => navigate('/roadmap')} className="btn-gradient px-12 py-5 text-sm uppercase tracking-widest mx-auto flex items-center gap-4">
+                  Generate My Roadmap <RiArrowRightLine className="text-xl" />
+               </button>
             </div>
-            <div>
-              <h3 className="font-bold text-white text-lg">{user?.name}</h3>
-              <p className="text-slate-400 text-sm">{profile?.targetRole || 'Set your target role'}</p>
-              <p className="text-xs text-slate-500">{user?.email}</p>
-            </div>
-          </div>
-          <div className="space-y-2">
-            {completionSteps.map(({ done, label, icon: Icon, path }) => (
-              <Link key={label} to={path} className="flex items-center gap-2 text-sm group">
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${done ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/5 text-slate-500'}`}>
-                  <Icon size={11} />
-                </div>
-                <span className={`flex-1 ${done ? 'text-emerald-400' : 'text-slate-500'}`}>{label}</span>
-                {!done && <RiArrowRightLine size={12} className="text-slate-600 group-hover:text-gold-400 transition-colors" />}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-auto">
-            <div className="flex justify-between text-xs text-slate-400 mb-1">
-              <span>Profile Completion</span>
-              <span className="text-gold-400 font-bold">{completionPct}%</span>
-            </div>
-            <div className="h-1.5 bg-obsidian-600 rounded-full overflow-hidden">
-              <div style={{ width: `${completionPct}%` }} className="h-full bg-gradient-to-r from-gold-500 to-orange-500 rounded-full transition-all duration-1000" />
-            </div>
-          </div>
-        </div>
-
-        {/* DevGap Score */}
-        <div className="glass-card-hover p-6 flex flex-col items-center justify-center gap-4 text-center glow-gold">
-          <p className="label-gold">DevGap Score</p>
-          <ScoreRing score={devGapScore} size={120} />
-          <div>
-            <p className="text-white font-bold">
-              {devGapScore >= 80 ? '🚀 Excellent' : devGapScore >= 60 ? '⚡ Good Progress' : devGapScore >= 40 ? '📈 Developing' : '🌱 Getting Started'}
-            </p>
-            <p className="text-slate-400 text-xs mt-1">
-              {decision ? `Targeting: ${decision.bestPath}` : 'Run Career Analysis to get your score'}
-            </p>
-          </div>
-          {!decision && (
-            <Link to="/career-intent" className="btn-gold text-sm px-4 py-2">Start Analysis</Link>
-          )}
-        </div>
-
-        {/* Life Decision */}
-        <div className="glass-card-hover p-6 flex flex-col gap-4">
-          <div className="flex items-center gap-2 mb-1">
-            <RiLightbulbLine className="text-gold-400 text-xl" />
-            <h3 className="section-title text-base">Life Decision</h3>
-          </div>
-          {decision ? (
-            <>
-              <div className="p-3 bg-gold-500/10 border border-gold-500/20 rounded-xl">
-                <p className="text-xs text-gold-400 font-semibold mb-1">BEST CAREER PATH</p>
-                <p className="text-white font-bold text-lg">{decision.bestPath}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className={`${decision.failureRisk === 'low' ? 'badge-risk-low' : decision.failureRisk === 'medium' ? 'badge-risk-medium' : 'badge-risk-high'}`}>
-                  <RiShieldCheckLine size={10} />
-                  {decision.failureRisk?.toUpperCase()} RISK
-                </div>
-                <span className="text-slate-400 text-xs">{decision.timeRequired}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-slate-300">
-                <RiTimeLine className="text-gold-400" />
-                <span>Job Eligible: <span className={decision.jobEligible ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}>{decision.jobEligible ? 'YES ✓' : 'NOT YET'}</span></span>
-              </div>
-              <Link to="/career-decision" className="text-gold-400 text-sm font-medium hover:text-gold-300 flex items-center gap-1 mt-auto">
-                View Full Report <RiArrowRightLine />
-              </Link>
-            </>
-          ) : (
-            <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 py-4">
-              <RiBrainLine className="text-4xl text-slate-600" />
-              <p className="text-slate-400 text-sm">Complete Intent Engine + GitHub Analysis to unlock your career decision</p>
-              <Link to="/career-intent" className="btn-gold text-sm px-4 py-2">Start Now</Link>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ROW 2: Skills / Portfolio / Risk */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Skills */}
-        <div className="glass-card-hover p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="section-title">Detected Skills</h3>
-            <Link to="/resume" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">Upload Resume <RiArrowRightLine /></Link>
-          </div>
-          {resume?.extractedSkills?.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {resume.extractedSkills.map(skill => (
-                <span key={skill} className="px-2 py-1 bg-obsidian-700 border border-white/5 rounded-lg text-xs text-slate-300 capitalize">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-6">
-              <RiFileTextLine className="text-4xl text-slate-600 mx-auto mb-2" />
-              <p className="text-slate-500 text-sm">Upload your resume to extract skills</p>
-              <Link to="/resume" className="text-gold-400 text-xs mt-2 inline-block hover:text-gold-300">Upload PDF →</Link>
-            </div>
-          )}
-        </div>
-
-        {/* Portfolio Score */}
-        <div className="glass-card-hover p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="section-title">Portfolio Score</h3>
-            <Link to="/github" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">Analyze <RiArrowRightLine /></Link>
-          </div>
-          {github ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <img src={github.avatarUrl} alt="avatar" className="w-12 h-12 rounded-full border-2 border-gold-500/30" />
-                <div>
-                  <p className="text-white font-bold">@{github.username}</p>
-                  <p className="text-slate-400 text-xs">{github.publicRepos} repos · {github.followers} followers</p>
-                </div>
-              </div>
-              {[
-                { label: 'Portfolio Score', value: github.portfolioScore, color: 'from-gold-500 to-orange-500' },
-                { label: 'Activity Score', value: github.activityScore, color: 'from-blue-500 to-cyan-500' },
-              ].map(({ label, value, color }) => (
-                <div key={label}>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="text-slate-400">{label}</span>
-                    <span className="text-white font-bold">{value}/100</span>
-                  </div>
-                  <div className="h-2 bg-obsidian-600 rounded-full overflow-hidden">
-                    <div style={{ width: `${value}%` }} className={`h-full bg-gradient-to-r ${color} rounded-full`} />
-                  </div>
-                </div>
-              ))}
-              <div className="grid grid-cols-3 gap-2 text-center">
-                {[
-                  { label: '⭐ Stars', value: github.totalStars },
-                  { label: '📦 Repos', value: github.publicRepos },
-                  { label: '👥 Followers', value: github.followers },
-                ].map(({ label, value }) => (
-                  <div key={label} className="bg-obsidian-700 rounded-xl p-2">
-                    <p className="text-white font-bold text-sm">{value}</p>
-                    <p className="text-slate-500 text-xs">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="text-center py-6">
-              <RiGithubLine className="text-4xl text-slate-600 mx-auto mb-2" />
-              <p className="text-slate-500 text-sm">Analyze your GitHub profile</p>
-              <Link to="/github" className="text-gold-400 text-xs mt-2 inline-block hover:text-gold-300">Connect GitHub →</Link>
-            </div>
-          )}
-        </div>
-
-        {/* Risk Meter */}
-        <div className="glass-card-hover p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="section-title">Risk Analysis</h3>
-            <Link to="/career-decision" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">Details <RiArrowRightLine /></Link>
-          </div>
-          {decision ? (
-            <div className="space-y-4">
-              <div className={`p-4 rounded-xl text-center animated-border border ${decision.failureRisk === 'low' ? 'bg-emerald-500/10' : decision.failureRisk === 'medium' ? 'bg-amber-500/10' : 'bg-red-500/10'}`}>
-                <p className="text-4xl mb-2">{decision.failureRisk === 'low' ? '🟢' : decision.failureRisk === 'medium' ? '🟡' : '🔴'}</p>
-                <p className={`font-black text-2xl ${decision.failureRisk === 'low' ? 'text-emerald-400' : decision.failureRisk === 'medium' ? 'text-amber-400' : 'text-red-400'}`}>
-                  {decision.failureRisk?.toUpperCase()} RISK
-                </p>
-                <p className="text-slate-400 text-xs mt-1">{decision.confidencePercent}% confidence score</p>
-              </div>
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Failure Factors</p>
-                {decision.failureReasons?.slice(0, 2).map((r, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                    <span className="text-red-400 mt-0.5">⚠</span>
-                    <span>{r}</span>
-                  </div>
-                ))}
-                {!decision.failureReasons?.length && (
-                  <p className="text-emerald-400 text-xs">No major risk factors detected!</p>
-                )}
-              </div>
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Success Factors</p>
-                {decision.successFactors?.slice(0, 2).map((f, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    <span>{f}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="text-center py-10">
-              <RiShieldCheckLine className="text-4xl text-slate-600 mx-auto mb-2" />
-              <p className="text-slate-500 text-sm">Run career analysis to see your risk level</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-
-      {/* ROW 3: Roadmap Preview / Quick Links */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Roadmap preview */}
-        <div className="glass-card-hover p-6 md:col-span-2">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="section-title">Roadmap Progress</h3>
-            <Link to="/roadmap" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">Full Roadmap <RiArrowRightLine /></Link>
-          </div>
-          <div className="text-center py-8 border border-white/5 rounded-xl border-dashed">
-            <RiRoadMapLine className="text-5xl text-slate-600 mx-auto mb-3" />
-            <p className="text-slate-400 text-sm mb-3">Generate your personalized learning roadmap</p>
-            <Link to="/roadmap" className="btn-gold text-sm px-5 py-2.5">Generate Roadmap</Link>
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="glass-card-hover p-6">
-          <h3 className="section-title mb-4">Quick Actions</h3>
-          <div className="space-y-2">
-            {[
-              { icon: RiBrainLine, label: 'Intent Engine', sub: 'Tell us your goals', path: '/career-intent', color: 'text-purple-400' },
-              { icon: RiGithubLine, label: 'GitHub Analyzer', sub: 'Analyze your repos', path: '/github', color: 'text-blue-400' },
-              { icon: RiFileTextLine, label: 'Upload Resume', sub: 'Extract your skills', path: '/resume', color: 'text-green-400' },
-              { icon: RiLineChartLine, label: 'Job Trends', sub: 'See what\'s hot', path: '/trends', color: 'text-red-400' },
-            ].map(({ icon: Icon, label, sub, path, color }) => (
-              <Link key={path} to={path}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors group">
-                <Icon className={`text-xl flex-shrink-0 ${color}`} />
-                <div>
-                  <p className="text-sm text-white font-medium group-hover:text-gold-400 transition-colors">{label}</p>
-                  <p className="text-xs text-slate-500">{sub}</p>
-                </div>
-                <RiArrowRightLine className="ml-auto text-slate-600 group-hover:text-gold-400 transition-colors" />
-              </Link>
-            ))}
-          </div>
-        </div>
+         </div>
+         {/* Sublte active background aura */}
+         <div className="absolute inset-0 bg-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       </div>
     </div>
   );

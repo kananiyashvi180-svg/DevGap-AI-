@@ -3,14 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   RiSparklingLine, RiEyeLine, RiEyeOffLine, RiPsychotherapyLine,
-  RiGithubLine, RiFileTextLine, RiRoadMapLine, RiArrowRightLine
+  RiGithubLine, RiFileTextLine, RiRoadMapLine, RiArrowRightLine,
+  RiShieldFlashLine, RiUserHeartLine
 } from 'react-icons/ri';
 
 const FEATURES = [
-  { icon: RiPsychotherapyLine, color: 'text-purple-400', bg: 'bg-purple-500/10', title: 'Mentor Mode', desc: 'Emotionally intelligent career coach' },
-  { icon: RiGithubLine, color: 'text-blue-400', bg: 'bg-blue-500/10', title: 'GitHub Analyzer', desc: 'Deep portfolio intelligence' },
-  { icon: RiFileTextLine, color: 'text-emerald-400', bg: 'bg-emerald-500/10', title: 'Resume AI', desc: 'Recruiter-level feedback' },
-  { icon: RiRoadMapLine, color: 'text-gold-400', bg: 'bg-gold-500/10', title: 'Smart Roadmap', desc: 'Personalized learning path' },
+  { icon: RiPsychotherapyLine, color: 'text-indigo-400', bg: 'bg-indigo-500/5', title: 'Mentor Mode', desc: 'Emotionally intelligent career coach' },
+  { icon: RiGithubLine, color: 'text-violet-400', bg: 'bg-violet-500/5', title: 'GitHub Analyzer', desc: 'Deep portfolio intelligence' },
+  { icon: RiFileTextLine, color: 'text-sky-400', bg: 'bg-sky-500/5', title: 'Resume AI', desc: 'Recruiter-level feedback' },
+  { icon: RiRoadMapLine, color: 'text-emerald-400', bg: 'bg-emerald-500/5', title: 'Smart Roadmap', desc: 'Personalized learning path' },
 ];
 
 export default function LoginPage() {
@@ -33,86 +34,91 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-obsidian-900 flex relative overflow-hidden">
-      {/* Animated background orbs */}
-      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gold-500/[0.04] rounded-full blur-[120px] pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/[0.05] rounded-full blur-[100px] pointer-events-none translate-x-1/4 translate-y-1/4" />
-      <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-orange-500/[0.03] rounded-full blur-[80px] pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-
-      {/* Left panel — branding + features (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 border-r border-white/5">
+    <div className="min-h-screen bg-[#0B0F14] flex relative overflow-hidden font-inter selection:bg-indigo-500/30">
+      {/* 🧊 LEFT PANEL — BRANDING & INTEL */}
+      <div className="hidden lg:flex lg:w-[55%] flex-col justify-between p-16 border-r border-white/5 relative z-10 bg-[#0B0F14]">
+        {/* Subtle background glow */}
+        <div className="absolute top-1/4 -left-20 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
+        
         {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-gold-500 to-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-gold-500/30">
-            <RiSparklingLine className="text-xl text-obsidian-900" />
+        <div className="flex items-center gap-3 animate-premium">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <RiSparklingLine className="text-xl text-white" />
           </div>
           <div>
-            <h1 className="font-black text-white text-lg leading-none">DevGap<span className="text-gold-400"> AI</span></h1>
-            <p className="text-xs text-slate-500">Career Intelligence</p>
+            <h1 className="font-black text-white text-lg tracking-tight">DevGap<span className="text-indigo-400"> AI</span></h1>
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Career Intelligence</p>
           </div>
         </div>
 
-        {/* Hero text */}
-        <div>
-          <h2 className="text-4xl font-black text-white leading-tight mb-4">
+        {/* Hero Section */}
+        <div className="animate-premium delay-100">
+          <h2 className="text-[64px] font-black text-white leading-[1.1] tracking-tighter mb-6">
             Know your gaps.<br />
-            <span className="bg-gradient-to-r from-gold-400 to-orange-400 bg-clip-text text-transparent">Close them.</span><br />
+            <span className="gradient-text">Close them.</span><br />
             Get hired.
           </h2>
-          <p className="text-slate-400 text-base leading-relaxed mb-8 max-w-sm">
-            The only platform that gives you brutally honest, AI-powered career analysis — no fluff, no false hope.
+          <p className="text-slate-500 text-lg leading-relaxed mb-12 max-w-md font-medium">
+            The only platform that gives you <span className="text-slate-300">brutally honest</span>, AI-powered career analysis — no fluff, no false hope.
           </p>
 
-          {/* Features grid */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Features Grid */}
+          <div className="grid grid-cols-2 gap-4 max-w-xl">
             {FEATURES.map(({ icon: Icon, color, bg, title, desc }) => (
-              <div key={title} className={`p-4 rounded-2xl ${bg} border border-white/5`}>
-                <Icon className={`${color} text-xl mb-2`} />
-                <p className="text-white font-bold text-sm">{title}</p>
-                <p className="text-slate-400 text-xs mt-0.5">{desc}</p>
+              <div key={title} className={`p-6 rounded-2xl ${bg} border border-white-5 hover:border-white/10 transition-all group cursor-default`}>
+                <Icon className={`${color} text-2xl mb-4 group-hover:scale-110 transition-transform`} />
+                <p className="text-white font-black text-sm mb-1">{title}</p>
+                <p className="text-slate-500 text-xs font-medium leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Testimonial */}
-        <div className="p-4 bg-white/2 border border-white/5 rounded-2xl">
-          <p className="text-slate-300 text-sm italic leading-relaxed">
-            "DevGap AI told me things no one else would — and it was exactly what I needed to hear."
+        {/* Dynamic Trust Quote */}
+        <div className="p-6 bg-white/[0.02] border border-white/5 rounded-2xl max-w-md animate-premium delay-200">
+          <RiUserHeartLine className="text-indigo-400 mb-3" />
+          <p className="text-slate-400 text-sm leading-relaxed font-medium">
+            "DevGap AI told me things no one else would — and it was exactly what I needed to hear. I went from rejected to lead in 4 months."
           </p>
-          <p className="text-slate-500 text-xs mt-2">— Beta User, hired in 4 months</p>
+          <div className="flex items-center gap-2 mt-4">
+             <div className="w-6 h-6 rounded-full bg-slate-800 border border-white/10" />
+             <p className="text-slate-600 text-[10px] font-black uppercase tracking-widest">Beta User • Senior Engineer</p>
+          </div>
         </div>
       </div>
 
-      {/* Right panel — login form */}
-      <div className="flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-md animate-fade-in">
-          {/* Mobile logo */}
-          <div className="text-center mb-8 lg:hidden">
-            <div className="w-14 h-14 bg-gradient-to-br from-gold-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xl shadow-gold-500/30">
-              <RiSparklingLine className="text-2xl text-obsidian-900" />
-            </div>
-            <h1 className="text-2xl font-black text-white">DevGap<span className="text-gold-400"> AI</span></h1>
+      {/* 🚀 RIGHT PANEL — MINIMAL AUTH FORM */}
+      <div className="flex-1 flex items-center justify-center p-8 relative">
+        <div className="absolute top-1/2 -right-20 w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-[120px] pointer-events-none" />
+        
+        <div className="w-full max-w-[400px] animate-premium">
+          {/* Mobile Logo Only */}
+          <div className="text-center mb-10 lg:hidden">
+             <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-indigo-500/20">
+               <RiSparklingLine className="text-xl text-white" />
+             </div>
+             <h1 className="text-2xl font-black text-white tracking-tight">DevGap AI</h1>
           </div>
 
-          <div className="glass-card p-8">
-            <div className="mb-6">
-              <h2 className="text-2xl font-black text-white">Welcome back</h2>
-              <p className="text-slate-400 text-sm mt-1">Sign in to your career dashboard</p>
+          <div className="premium-card p-10 relative overflow-hidden">
+            <div className="mb-8">
+              <h2 className="text-2xl font-black text-white tracking-tight">Welcome back</h2>
+              <p className="text-slate-500 text-sm font-medium mt-1">Sign in to your career dashboard</p>
             </div>
 
             {error && (
-              <div className="mb-5 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm flex items-center gap-2">
-                <span className="text-red-500">⚠</span> {error}
+              <div className="mb-6 p-4 bg-red-500/5 border border-red-500/20 rounded-xl text-red-400 text-xs font-bold animate-premium">
+                {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="label-gold">Email Address</label>
+                <label className="label-muted">Email Address</label>
                 <input
                   id="login-email"
-                  type="email" required className="input-dark"
+                  type="email" required 
+                  className="w-full input-premium"
                   placeholder="you@example.com"
                   value={form.email}
                   autoComplete="email"
@@ -120,18 +126,19 @@ export default function LoginPage() {
                 />
               </div>
               <div>
-                <label className="label-gold">Password</label>
+                <label className="label-muted">Password</label>
                 <div className="relative">
                   <input
                     id="login-password"
-                    type={showPwd ? 'text' : 'password'} required className="input-dark pr-12"
+                    type={showPwd ? 'text' : 'password'} required 
+                    className="w-full input-premium pr-12"
                     placeholder="••••••••"
                     value={form.password}
                     autoComplete="current-password"
                     onChange={e => setForm({ ...form, password: e.target.value })}
                   />
                   <button type="button" onClick={() => setShowPwd(!showPwd)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-400 transition-colors">
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors">
                     {showPwd ? <RiEyeOffLine size={18} /> : <RiEyeLine size={18} />}
                   </button>
                 </div>
@@ -139,35 +146,37 @@ export default function LoginPage() {
               <button
                 id="login-submit"
                 type="submit" disabled={loading}
-                className="btn-gold w-full flex items-center justify-center gap-2 mt-2">
+                className="w-full btn-premium flex items-center justify-center gap-2 mt-4 font-bold h-12 group transition-all"
+              >
                 {loading
-                  ? <div className="w-5 h-5 border-2 border-obsidian-900/50 border-t-obsidian-900 rounded-full animate-spin" />
-                  : <><span>Sign In</span><RiArrowRightLine /></>
+                  ? <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin" />
+                  : <><span>Sign In</span><RiArrowRightLine className="group-hover:translate-x-1 transition-transform" /></>
                 }
               </button>
             </form>
 
-            <div className="relative my-6">
+            <div className="relative my-8">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-white/5" />
               </div>
-              <div className="relative flex justify-center">
-                <span className="bg-obsidian-800 px-3 text-xs text-slate-500">New to DevGap AI?</span>
+              <div className="relative flex justify-center text-[10px] font-bold uppercase tracking-widest">
+                <span className="bg-[#11161D] px-4 text-slate-600">Secure Access</span>
               </div>
             </div>
 
             <Link to="/register"
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 border border-white/10 rounded-xl text-slate-300 text-sm font-medium hover:border-gold-500/40 hover:text-gold-400 transition-all">
-              Create free account <RiArrowRightLine />
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 bg-white/[0.03] border border-white/10 rounded-xl text-slate-400 text-sm font-bold hover:bg-white/5 hover:text-white transition-all">
+              Create free account
             </Link>
           </div>
 
-          <p className="text-center text-slate-600 text-xs mt-4">
-            Demo: Register with any email &amp; password to explore
-          </p>
+          <div className="text-center mt-8">
+             <p className="text-slate-600 text-[10px] font-bold uppercase tracking-[0.2em] animate-pulse-subtle">
+               DevGap Operating System • V1.0.4 Beta
+             </p>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

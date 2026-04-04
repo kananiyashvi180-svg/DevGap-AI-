@@ -1,0 +1,109 @@
+{
+  "categories": [
+    {
+      "name": "Data Structures",
+      "questions": [
+        {"question": "How do you find the middle element of a singly linked list in one pass?", "difficulty": "Easy", "answer": "Use two pointers (fast and slow). Move the fast pointer by two steps and the slow pointer by one step. When the fast pointer reaches the end, the slow pointer will be at the middle.", "explanation": "This is known as the Tortoise and Hare algorithm."},
+        {"question": "Explain the difference between a Stack and a Queue.", "difficulty": "Easy", "answer": "A Stack follows LIFO, whereas a Queue follows FIFO.", "explanation": "Stacks are used in DFS; Queues in BFS."},
+        {"question": "How would you detect a cycle in a linked list?", "difficulty": "Easy", "answer": "Use Floyd's cycle-finding algorithm with a fast and slow pointer. If they meet, there is a cycle.", "explanation": "Time complexity becomes O(N) and space O(1)."},
+        {"question": "What is a Hash Table and how does it handle collisions?", "difficulty": "Intermediate", "answer": "It stores key-value pairs. Collisions are handled via chaining (linked lists) or open addressing (probing).", "explanation": "Provides O(1) average lookup time."},
+        {"question": "Explain the workings of a Priority Queue.", "difficulty": "Intermediate", "answer": "An abstract data type operating like a queue but elements have priorities. Implemented typically using a Heap.", "explanation": "Used in Dijkstra's algorithm."},
+        {"question": "How would you implement a LRU Cache?", "difficulty": "Intermediate", "answer": "Use a Hash Map for O(1) access paired with a Doubly Linked List for O(1) additions/removals at both ends.", "explanation": "Keeps recent items at the head and evicts from the tail."},
+        {"question": "What is the time complexity of searching in a Balanced Binary Search Tree?", "difficulty": "Intermediate", "answer": "O(log N).", "explanation": "Tree halves the search space at each step."},
+        {"question": "Describe a Trie and its typical use cases.", "difficulty": "Advanced", "answer": "A tree-like structure storing strings character by character. Used for autocomplete and IP routing.", "explanation": "Retrieval time is O(L) where L is string length."},
+        {"question": "How does a Bloom Filter work?", "difficulty": "Advanced", "answer": "A space-efficient probabilistic data structure that tests if an element is a member of a set. False positives are possible, false negatives are not.", "explanation": "Massively speeds up DB checks."},
+        {"question": "Explain the concept of a Disjoint Set (Union-Find).", "difficulty": "Advanced", "answer": "It tracks a set of elements partitioned into overlapping subsets. Supports Union and Find operations optimally with path compression.", "explanation": "Ideal for Kruskal's MST algorithm."}
+      ]
+    },
+    {
+      "name": "Web Development",
+      "questions": [
+        {"question": "What is the DOM?", "difficulty": "Easy", "answer": "Document Object Model, an API for HTML/XML documents representing the page so programs can change structural style and content.", "explanation": "It creates a logical tree."},
+        {"question": "Difference between local storage, session storage, and cookies?", "difficulty": "Easy", "answer": "Local storage persists until cleared. Session storage lasts until tab closes. Cookies are sent with HTTP requests.", "explanation": "Choose based on payload size and persistence needs."},
+        {"question": "What are semantic HTML tags?", "difficulty": "Easy", "answer": "Tags that introduce meaning to the web page rather than just presentation (e.g., <article>, <header>).", "explanation": "Crucial for SEO and accessibility."},
+        {"question": "Explain the Virtual DOM in React.", "difficulty": "Intermediate", "answer": "A lightweight memory representation of the real DOM. React diffs changes to apply minimal updates to the real DOM.", "explanation": "Minimizes expensive browser reflows."},
+        {"question": "What is CORS?", "difficulty": "Intermediate", "answer": "Cross-Origin Resource Sharing. An HTTP-header mechanism allowing a server to specify who can access its resources.", "explanation": "Prevents unauthorized cross-site requests."},
+        {"question": "How does Event Bubbling work?", "difficulty": "Intermediate", "answer": "When an event occurs on an element, it first runs handlers on it, then on its parent, then all the way up on other ancestors.", "explanation": "Use e.stopPropagation() to halt it."},
+        {"question": "Describe the CSS Box Model.", "difficulty": "Intermediate", "answer": "It consists of margins, borders, padding, and the actual content.", "explanation": "Essential for layout and spacing."},
+        {"question": "How does SSR differ from CSR?", "difficulty": "Advanced", "answer": "Server-Side Rendering generates HTML on the server. Client-Side Rendering generates UI via JavaScript in the browser.", "explanation": "SSR boosts SEO and first-paint speed."},
+        {"question": "What are WebSockets?", "difficulty": "Advanced", "answer": "A protocol providing full-duplex communication channels over a single TCP connection.", "explanation": "Ideal for chat apps and live updates."},
+        {"question": "Explain the concept of a Service Worker.", "difficulty": "Advanced", "answer": "A script that your browser runs in the background, separate from a web page, enabling features like push notifications and background sync.", "explanation": "The core of Progressive Web Apps (PWA)."}
+      ]
+    },
+    {
+      "name": "Algorithms",
+      "questions": [
+        {"question": "What is the time complexity of Binary Search?", "difficulty": "Easy", "answer": "O(log N).", "explanation": "It halves the search space at every step."},
+        {"question": "Explain the Bubble Sort algorithm.", "difficulty": "Easy", "answer": "Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.", "explanation": "Highly inefficient with O(N^2) complexity."},
+        {"question": "What is the difference between BFS and DFS?", "difficulty": "Easy", "answer": "Breadth-First Search goes level by level. Depth-First Search goes as deep as possible before backtracking.", "explanation": "BFS uses a Queue; DFS uses a Stack."},
+        {"question": "How does Merge Sort work?", "difficulty": "Intermediate", "answer": "A divide and conquer algorithm that splits arrays in halves, sorts them, and merges them back together.", "explanation": "Guarantees O(N log N) time."},
+        {"question": "Explain Dynamic Programming.", "difficulty": "Intermediate", "answer": "An optimization technique saving previously computed results (memoization/tabulation) to avoid redundant work.", "explanation": "Typically used in optimization problems."},
+        {"question": "What is a greedy algorithm?", "difficulty": "Intermediate", "answer": "An algorithm that makes the locally optimal choice at each stage with the hope of finding a global optimum.", "explanation": "Dijkstra's is a greedy algorithm."},
+        {"question": "Describe the Knapsack Problem.", "difficulty": "Advanced", "answer": "Given weights and values of items, determine the maximum value to put in a knapsack of limited capacity.", "explanation": "Solved using 2D Dynamic Programming."},
+        {"question": "How does quicksort partition an array?", "difficulty": "Advanced", "answer": "It picks a pivot, places smaller elements to its left and larger to its right, then recursively sorts the sub-arrays.", "explanation": "Average O(N log N), worst O(N^2)."},
+        {"question": "What is A* search?", "difficulty": "Advanced", "answer": "A pathfinding algorithm that uses a heuristic to estimate the cost from the current node to the goal.", "explanation": "Very common in gaming AI."},
+        {"question": "Explain topological sorting.", "difficulty": "Advanced", "answer": "A linear ordering of vertices in a Directed Acyclic Graph (DAG) where for every directed edge u->v, u comes before v.", "explanation": "Used for scheduling dependent tasks."}
+      ]
+    },
+    {
+      "name": "Database (SQL)",
+      "questions": [
+        {"question": "What is a Primary Key?", "difficulty": "Easy", "answer": "A column that uniquely identifies a record. Cannot be NULL.", "explanation": "Vital for data integrity."},
+        {"question": "What does the SELECT statement do?", "difficulty": "Easy", "answer": "Extracts data from a database.", "explanation": "The most common SQL command."},
+        {"question": "Difference between INNER JOIN and LEFT JOIN?", "difficulty": "Easy", "answer": "INNER returns matches in both. LEFT returns all left records and matched right records.", "explanation": "Crucial for reporting."},
+        {"question": "What is an index?", "difficulty": "Intermediate", "answer": "A data structure improving the speed of data retrieval at the cost of additional storage and write time.", "explanation": "Similar to a book's index."},
+        {"question": "How do you group results?", "difficulty": "Intermediate", "answer": "Using the GROUP BY statement, often alongside aggregate functions like COUNT().", "explanation": "Aggregates matching rows."},
+        {"question": "Explain the difference between HAVING and WHERE.", "difficulty": "Intermediate", "answer": "WHERE filters rows before aggregation. HAVING filters after aggregation.", "explanation": "You cannot use WHERE with COUNT()."},
+        {"question": "What is database normalization?", "difficulty": "Advanced", "answer": "Organizing data to minimize redundancy and dependency (1NF, 2NF, 3NF).", "explanation": "Saves space and avoids anomalies."},
+        {"question": "What are ACID properties?", "difficulty": "Advanced", "answer": "Atomicity, Consistency, Isolation, Durability.", "explanation": "Guarantees transaction reliability."},
+        {"question": "What is a stored procedure?", "difficulty": "Advanced", "answer": "Prepared SQL code that you can save so it can be reused execution multiple times.", "explanation": "Improves security and network lag."},
+        {"question": "How to optimize a slow query?", "difficulty": "Advanced", "answer": "Use EXPLAIN to analyze execution plans, add indexes, or avoid SELECT *.", "explanation": "DB tuning basics."}
+      ]
+    },
+    {
+      "name": "System Design Basics",
+      "questions": [
+        {"question": "What is a Load Balancer?", "difficulty": "Easy", "answer": "Distributes incoming traffic across multiple servers.", "explanation": "Prevents single point of failure."},
+        {"question": "What does a DNS do?", "difficulty": "Easy", "answer": "Domain Name System resolves human-readable hostnames to IP addresses.", "explanation": "The phonebook of the internet."},
+        {"question": "Vertical vs Horizontal Scaling?", "difficulty": "Intermediate", "answer": "Vertical: more CPU/RAM on one machine. Horizontal: more machines in a pool.", "explanation": "Horizontal is scale-out, Vertical is scale-up."},
+        {"question": "Explain caching.", "difficulty": "Intermediate", "answer": "Storing copies of frequently accessed data temporarily to serve future requests faster.", "explanation": "Memcached, Redis."},
+        {"question": "What is a Content Delivery Network (CDN)?", "difficulty": "Intermediate", "answer": "Geographically distributed proxy servers caching static assets closer to users.", "explanation": "Boosts global loading speeds."},
+        {"question": "What is an API Gateway?", "difficulty": "Intermediate", "answer": "A server that acts as an API front-end, receiving API requests, enforcing throttling and security, and passing them to backends.", "explanation": "Used heavily in microservices."},
+        {"question": "What is the CAP Theorem?", "difficulty": "Advanced", "answer": "A distributed data store can only provide 2 of 3: Consistency, Availability, Partition tolerance.", "explanation": "Critical for choosing DB tech."},
+        {"question": "Explain Sharding.", "difficulty": "Advanced", "answer": "Partitioning large databases into smaller, faster, easily managed parts called shards.", "explanation": "Crucial for horizontal database scaling."},
+        {"question": "How does Rate Limiting work?", "difficulty": "Advanced", "answer": "Restricting the number of requests a user can make in a given time period (e.g., Token Bucket algorithm).", "explanation": "Prevents DDoS and abuse."},
+        {"question": "What are microservices?", "difficulty": "Advanced", "answer": "An architectural style structuring an application as a collection of small autonomous services.", "explanation": "Opposite of a monolith."}
+      ]
+    },
+    {
+      "name": "HR Interview",
+      "questions": [
+        {"question": "Tell me about yourself.", "difficulty": "Easy", "answer": "Provide a brief summary of your professional background, top skills, and what led you to this specific opportunity.", "explanation": "Keep it under 2 minutes."},
+        {"question": "What is your greatest strength?", "difficulty": "Easy", "answer": "Highlight a skill directly relevant to the job, supported by an example.", "explanation": "Be specific, not generic."},
+        {"question": "Why do you want to work here?", "difficulty": "Easy", "answer": "Connect your skills with the company's mission product, or tech stack.", "explanation": "Shows you did your research."},
+        {"question": "Where do you see yourself in 5 years?", "difficulty": "Intermediate", "answer": "Talk about career progression, taking on leadership, or mastering a specific technology.", "explanation": "Aligns your goals with the role."},
+        {"question": "What are your salary expectations?", "difficulty": "Intermediate", "answer": "Provide a well-researched range, while emphasizing flexibility based on the entire package.", "explanation": "Avoid hard locking a single number."},
+        {"question": "Why are you leaving your current job?", "difficulty": "Intermediate", "answer": "Focus on seeking new challenges, growth opportunities, and learning, never badmouth former employers.", "explanation": "Positivity is key."},
+        {"question": "What is your ideal work environment?", "difficulty": "Advanced", "answer": "Describe an environment that matches the company culture (e.g., collaborative, fast-paced).", "explanation": "Assesses culture fit."},
+        {"question": "How do you handle stress?", "difficulty": "Advanced", "answer": "Mention specific tactics like prioritization, taking momentary breaks, and transparent communication.", "explanation": "Demonstrates emotional intelligence."},
+        {"question": "What motivates you?", "difficulty": "Advanced", "answer": "Talk about intrinsic motivators like solving complex problems or seeing user impact.", "explanation": "Helps them understand your drive."},
+        {"question": "Do you have any questions for us?", "difficulty": "Advanced", "answer": "Always ask 2-3 questions about team dynamics, engineering culture, or project roadmaps.", "explanation": "Shows genuine interest."}
+      ]
+    },
+    {
+      "name": "Behavioral",
+      "questions": [
+        {"question": "Tell me about a time you missed a deadline.", "difficulty": "Easy", "answer": "Explain the Situation, Task, Action (you communicated early), and Result (mitigating the impact).", "explanation": "Tests accountability."},
+        {"question": "Describe a conflict with a coworker.", "difficulty": "Easy", "answer": "Highlight active listening, compromise, and shared goals leading to a professional resolution.", "explanation": "Tests teamwork and maturity."},
+        {"question": "Tell me about a time you went above and beyond.", "difficulty": "Intermediate", "answer": "Describe a self-initiated improvement or extra effort that resulted in a measurable positive outcome.", "explanation": "Shows initiative."},
+        {"question": "How do you handle critical feedback?", "difficulty": "Intermediate", "answer": "Describe listening objectively, not taking it personally, and applying the feedback effectively.", "explanation": "Checks ego."},
+        {"question": "Tell me about a time you had to learn quickly.", "difficulty": "Intermediate", "answer": "Discuss a project where you had to adapt to an unknown technology over a weekend and successfully delivered.", "explanation": "Validates learning agility."},
+        {"question": "Describe a difficult decision you made.", "difficulty": "Advanced", "answer": "Explain the options, the data you used to decide, and how you communicated to stakeholders.", "explanation": "Evaluates analytical thinking."},
+        {"question": "Tell me about a time you failed.", "difficulty": "Advanced", "answer": "Discuss a real mistake, taking full responsibility, and crucially, the systemic change you made to prevent recurrence.", "explanation": "Ownership."},
+        {"question": "Describe a time you disagreed with your manager.", "difficulty": "Advanced", "answer": "Explain how you presented data-backed counter-arguments respectfully, and aligned with the final decision.", "explanation": "Professionalism."},
+        {"question": "Tell me about a time you led a project.", "difficulty": "Advanced", "answer": "Discuss setting the vision, coordinating the team, unblocking others, and taking ownership of delivery.", "explanation": "Leadership traits."},
+        {"question": "How do you handle a teammate not doing their share?", "difficulty": "Advanced", "answer": "Mention offering help first to see if they are blocked, then escalating if it persists as a behavioral issue.", "explanation": "Evaluates peer management."}
+      ]
+    }
+  ]
+}
